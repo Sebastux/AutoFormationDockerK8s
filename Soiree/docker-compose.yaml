@@ -17,23 +17,6 @@ services:
     networks:
       - reseau-vins
 
-#  step-ca:
-#    image: smallstep/step-ca:latest
-#    container_name: step-ca_vins
-#    restart: unless-stopped
-#    ports:
-#      - "9000:9000"
-#    environment:
-#      - DOCKER_STEPCA_INIT_NAME=SaveursEtVinsCA
-#      - DOCKER_STEPCA_INIT_DNS_NAMES=localhost,ca.saveursetvins.lan,step-ca
-#      - DOCKER_STEPCA_INIT_PROVISIONER_NAME=admin
-#    volumes:
-#      - step_data:/home/step
-#    networks:
-#      - reseau-vins
-#    depends_on:
-#      - dns
-
   mariadb:
     build:
       context: ./mariadb/
@@ -95,7 +78,7 @@ services:
     depends_on:
       - dns
 
-  web:
+  nginx:
     build:
       context: ./nginx/
       tags:
@@ -117,6 +100,41 @@ services:
       - dns
       - php_fpm
       - mariadb
+
+  step-ca:
+    build:
+      context: ./stepca/
+      tags:
+        - "step-ca_vins:1.0.0"
+        - "step-ca_vins:latest"
+    container_name: step-ca_vins
+    restart: unless-stopped
+    ports:
+      - "9000:9000"
+    environment:
+      - DOCKER_STEPCA_INIT_NAME=SaveursEtVinsCA
+      - DOCKER_STEPCA_INIT_DNS_NAMES=localhost,ca.saveursetvins.lan,step-ca
+      - DOCKER_STEPCA_INIT_PROVISIONER_NAME=admin-vin
+    volumes:
+      - step_data:/home/step
+    networks:
+      - reseau-vins
+    depends_on:
+      - dns
+      - nginx
+
+  certbot:
+    build:
+      context: ./certbot/
+      tags:
+        - "certbot_vins:1.0.0"
+        - "certbot_vins:latest"
+    container_name: certbot_vins
+    restart: unless-stopped
+    networks:
+      - reseau-vins
+    depends_on:
+      - step-ca
 
 networks:
   reseau-vins:
