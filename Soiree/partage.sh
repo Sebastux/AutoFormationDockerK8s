@@ -9,7 +9,8 @@ cp -v ./nginx/Dockerfile ./IA/Dockerfile_nginx
 cp -v ./php/Dockerfile ./IA/Dockerfile_php
 cp -v ./phpmyadmin/Dockerfile ./IA/Dockerfile_phpmyadmin
 cp -v ./docker-compose.yaml ./IA/docker-compose.yaml
-cp -v ./docker-compose_DB.yaml ./IA/docker-compose_DB.yaml
+cp -v ./stepca/Dockerfile ./IA/Dockerfile_stepca
+cp -v ./certbot/Dockerfile ./IA/Dockerfile_certbot
 
 
 
