@@ -114,7 +114,7 @@ services:
     environment:
       - DOCKER_STEPCA_INIT_NAME=SaveursEtVinsCA
       - DOCKER_STEPCA_INIT_DNS_NAMES=localhost,ca.saveursetvins.lan,step-ca
-      - DOCKER_STEPCA_INIT_PROVISIONER_NAME=admin-vin
+      - DOCKER_STEPCA_INIT_PROVISIONER_NAME=admin_vin
     volumes:
       - step_data:/home/step
     networks:
@@ -140,6 +140,6 @@ networks:
   reseau-vins:
     driver: bridge
 
-#volumes:
-#  step_data:
+volumes:
+  step_data:
 
