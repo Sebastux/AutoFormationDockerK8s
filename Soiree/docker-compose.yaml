@@ -92,11 +92,15 @@ services:
       - "80:80"
       - "443:443"
     volumes:
-      - ./nginx/site:/usr/share/nginx/html:rw
+      - ./nginx/site:/usr/share/nginx/html:ro
       - ./nginx/config:/etc/nginx/conf.d/:ro
       - ./nginx/logs:/var/log/nginx
+      - certbot_etc:/etc/letsencrypt:ro
+      - certbot_www:/var/www/certbot:ro
     networks:
-      - reseau-vins
+      reseau-vins:
+        aliases:
+          - questionnaire.saveursetvins.lan
     depends_on:
       - dns
       - php_fpm
