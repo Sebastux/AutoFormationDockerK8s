@@ -99,3 +99,5 @@ Docker.iml
 DB
 Soiree/IA/
 Soiree/nginx/logs/*.log
+*.crt
+Soiree/Bind9/MDP-CA.txt
