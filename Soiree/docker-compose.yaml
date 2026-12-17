@@ -154,4 +154,6 @@ networks:
 
 volumes:
   step_data:
+  certbot_etc:
+  certbot_www:
 
