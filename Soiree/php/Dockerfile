@@ -1,4 +1,4 @@
 FROM php:fpm-alpine3.24
 LABEL authors="Sebastux" version="1.0" commentaire="Conteneur permettant l'interprétation du code PHP du site."
 
-RUN docker-php-ext-install pdo_mysql
+RUN docker-php-ext-install pdo_mysql mysqli
